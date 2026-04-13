@@ -13,8 +13,10 @@ htmlcov/
 # Virtual environments
 venv/
 .venv/
+.venv_run/
 **/venv/
 **/.venv/
+**/.venv_run/
 
 # Environment / secrets
 .env

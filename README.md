@@ -14,6 +14,20 @@ This repo contains multiple small projects (Rasa bots, RAG experiments, time-ser
 - Do **not** commit real keys or passwords. Use `.env.example` as a template and put real values in `.env` (ignored).
 - Large/generated folders are ignored by default: virtualenvs, `uploaded_pdfs/`, Rasa `models/` + `.rasa/`, `chroma_db/`, `node_modules/`, logs, etc.
 
+## Dependency check (venv)
+
+From the repo root, verify that any project with a local `venv/` also satisfies its `requirements.txt`:
+
+```bash
+python check_venv_requirements.py
+```
+
+If a project has a `venv/` but no `requirements.txt`, generate it from the venv before deleting the venv:
+
+```bash
+python check_venv_requirements.py --freeze-missing
+```
+
 ## GitHub push (quick)
 
 ```bash
