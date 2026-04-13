@@ -1,0 +1,46 @@
+{
+  "sql_query": "SELECT SUM(o.oan_bill_amount) AS total_order_value_march FROM masterdb.oans AS o WHERE EXTRACT(MONTH FROM o.oan_date) = 3 AND EXTRACT(YEAR FROM o.oan_date) = EXTRACT(YEAR FROM CURRENT_DATE) AND CAST(o.deleted AS INT) = 0",
+  "type": "metric",
+  "data": [
+    {
+      "total_order_value_march": "24526341.96"
+    }
+  ],
+  "insights": [
+    "Analyzing the total order value for March helps assess the overall sales health and identify peak performance periods.",
+    "Comparing this value against previous months or annual targets can reveal growth patterns or areas needing attention."
+  ],
+  "prediction": "If the March order value is strong, it suggests positive momentum for the quarter. Monitoring subsequent months' order values will be crucial to confirm this trend and project year-end revenue, potentially indicating a need to scale operations or marketing efforts.",
+  "metric_trend": null,
+  "chart_type": null,
+  "title": null,
+  "label": null,
+  "resolved": {},
+  "usage": {
+    "prompt_tokens": 2336,
+    "completion_tokens": 375,
+    "total_tokens": 4092
+  },
+  "model_name": "gemini-2.5-flash",
+  "debug": {
+    "trace_id": "423339d1",
+    "router_intent": "grounded",
+    "output_format": "table",
+    "chart_subtype": null,
+    "resolved_entities": {},
+    "retrieved_chunks_count": 5,
+    "retrieved_chunk_ids": [
+      "global_sql_policy",
+      "oan_cross_grain_logic",
+      "branches_schema",
+      "users_schema",
+      "oan_domain_rules"
+    ],
+    "generated_sql": "SELECT SUM(o.oan_bill_amount) AS total_order_value_march FROM masterdb.oans AS o WHERE EXTRACT(MONTH FROM o.oan_date) = 3 AND EXTRACT(YEAR FROM o.oan_date) = EXTRACT(YEAR FROM CURRENT_DATE) AND CAST(o.deleted AS INT) = 0",
+    "latency": {
+      "total_ms": 12343,
+      "generation_ms": 9086,
+      "execution_ms": 905
+    }
+  }
+}

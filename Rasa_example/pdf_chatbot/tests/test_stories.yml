@@ -1,0 +1,35 @@
+version: "3.1"
+
+stories:
+- story: test greet then pdf
+  steps:
+  - user: |
+      hello
+    intent: greet
+  - action: utter_greet
+  - user: |
+      what is this document about
+    intent: ask_pdf_question
+  - action: action_hybrid_pdf_qa
+
+- story: test excel aggregate then filter
+  steps:
+  - user: |
+      total revenue
+    intent: calculate_sum
+  - action: action_hybrid_pdf_qa
+  - user: |
+      show records where status = dropped
+    intent: filter_query
+  - action: action_hybrid_pdf_qa
+
+- story: test group by then percentage
+  steps:
+  - user: |
+      total revenue grouped by city
+    intent: group_by_query
+  - action: action_hybrid_pdf_qa
+  - user: |
+      percentage contribution of each city
+    intent: calculate_percentage
+  - action: action_hybrid_pdf_qa

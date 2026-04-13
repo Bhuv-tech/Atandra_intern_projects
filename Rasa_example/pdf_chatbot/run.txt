@@ -1,0 +1,23 @@
+----------------
+to run app
+----------------
+cd Rasa_example
+cd pdf_chatbot
+venv\scripts\activate
+streamlit run streamlit_app.py
+
+------------------
+to run actions
+------------------
+cd Rasa_example
+cd pdf_chatbot
+venv\scripts\activate
+rasa run actions
+
+------------------
+to run the server
+------------------
+cd Rasa_example
+cd pdf_chatbot
+venv\scripts\activate
+rasa run --enable-api --cors "*"

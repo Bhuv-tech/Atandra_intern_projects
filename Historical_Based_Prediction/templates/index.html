@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Amount Prediction | Atandra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .glass-card {
+            max-width: 900px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card animate-fade-in">
+            <header style="text-align: center; margin-bottom: 3rem;">
+                <h1 class="title-gradient" style="margin-bottom: 0.5rem; font-size: 2.5rem;">Billing Predictor</h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Configure parameters to forecast next year's billing performance.</p>
+            </header>
+
+            <form method="POST" action="/predict">
+                <!-- Branch Selection -->
+                <div class="category" id="branch_section">
+                    <h3>Branch</h3>
+                    <div class="tiles" id="branch_tiles">
+                        <div class="tile selected" data-value="All">All Branches</div>
+                        {% for b in branches %}
+                            <div class="tile" data-value="{{ b }}">{{ b }}</div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="branch" id="branch_input" value="All">
+                </div>
+
+                <!-- Business Line Selection -->
+                <div class="category" id="bl_section">
+                    <h3>Business Line</h3>
+                    <div class="tiles" id="bl_tiles">
+                        <div class="tile selected" data-value="All">All Business Lines</div>
+                        {% for bl in bls %}
+                            <div class="tile" data-value="{{ bl }}">{{ bl }}</div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="bl" id="bl_input" value="All">
+                </div>
+
+                <!-- Category Selection -->
+                <div class="category" id="category_section">
+                    <h3>Billing Category</h3>
+                    <div class="tiles" id="billing_category_tiles">
+                        <div class="tile selected" data-value="All">All Categories</div>
+                        {% for category in billing_categories %}
+                            <div class="tile" data-value="{{ category }}">{{ category }}</div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="billing_category" id="billing_category_input" value="All">
+                </div>
+
+                <!-- Segment Selection -->
+                <div class="category" id="segment_section">
+                    <h3>Billing Segment</h3>
+                    <div class="tiles" id="billing_segment_tiles">
+                        <div class="tile selected" data-value="All">All Segments</div>
+                        {% for segment in billing_segments %}
+                            <div class="tile" data-value="{{ segment }}">{{ segment }}</div>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="billing_segment" id="billing_segment_input" value="All">
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button type="submit" class="btn-primary" style="min-width: 200px;">
+                        Generate Forecast
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function setupTiles(containerId, inputId) {
+            const container = document.getElementById(containerId);
+            const tiles = container.querySelectorAll('.tile');
+            const input = document.getElementById(inputId);
+
+            tiles.forEach(tile => {
+                tile.addEventListener('click', () => {
+                    const value = tile.getAttribute('data-value');
+                    
+                    if (value === 'All') {
+                        // If "All" is clicked, deselect others
+                        tiles.forEach(t => t.classList.remove('selected'));
+                        tile.classList.add('selected');
+                        input.value = 'All';
+                    } else {
+                        // If a specific item is clicked
+                        const allTile = container.querySelector('.tile[data-value="All"]');
+                        allTile.classList.remove('selected');
+                        tile.classList.toggle('selected');
+
+                        const selectedTiles = Array.from(container.querySelectorAll('.tile.selected'))
+                            .map(t => t.getAttribute('data-value'));
+
+                        if (selectedTiles.length === 0) {
+                            allTile.classList.add('selected');
+                            input.value = 'All';
+                        } else {
+                            input.value = selectedTiles.join(',');
+                        }
+                    }
+                });
+            });
+        }
+
+        // Initialize tile selection logic
+        setupTiles('branch_tiles', 'branch_input');
+        setupTiles('bl_tiles', 'bl_input');
+        setupTiles('billing_category_tiles', 'billing_category_input');
+        setupTiles('billing_segment_tiles', 'billing_segment_input');
+    </script>
+</body>
+</html>

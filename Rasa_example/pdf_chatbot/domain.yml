@@ -1,0 +1,20 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - out_of_scope
+  - ask_pdf_question
+
+responses:
+  utter_greet:
+    - text: "Hello! Ask me anything from the uploaded PDF file."
+
+  utter_goodbye:
+    - text: "Goodbye!"
+
+  utter_out_of_scope:
+    - text: "I can answer questions from your uploaded PDF files."
+
+actions:
+  - action_hybrid_pdf_qa

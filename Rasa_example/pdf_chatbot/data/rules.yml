@@ -1,0 +1,68 @@
+version: "3.1"
+
+rules:
+
+- rule: Respond to greeting
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Respond to goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Handle PDF question
+  steps:
+    - intent: ask_pdf_question
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle out of scope
+  steps:
+    - intent: out_of_scope
+    - action: utter_out_of_scope
+
+- rule: Handle calculate sum
+  steps:
+    - intent: calculate_sum
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate average
+  steps:
+    - intent: calculate_average
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate count
+  steps:
+    - intent: calculate_count
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate min
+  steps:
+    - intent: calculate_min
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate max
+  steps:
+    - intent: calculate_max
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate median
+  steps:
+    - intent: calculate_median
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle calculate percentage
+  steps:
+    - intent: calculate_percentage
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle group by query
+  steps:
+    - intent: group_by_query
+    - action: action_hybrid_pdf_qa
+
+- rule: Handle filter query
+  steps:
+    - intent: filter_query
+    - action: action_hybrid_pdf_qa

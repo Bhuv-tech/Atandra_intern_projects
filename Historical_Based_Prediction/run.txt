@@ -1,0 +1,3 @@
+cd Historical_Based_Prediction
+.\.venv_run\Scripts\Activate.ps1
+python app.py

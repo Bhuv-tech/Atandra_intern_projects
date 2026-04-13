@@ -1,0 +1,102 @@
+version: "3.1"
+
+nlu:
+
+# -------------------------
+# 1️⃣ Greeting Intent
+# -------------------------
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - hey there
+    - hi there
+    - good morning
+    - good afternoon
+    - good evening
+
+# -------------------------
+# 2️⃣ Goodbye Intent
+# -------------------------
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - talk to you later
+    - thanks bye
+    - exit
+
+# -------------------------
+# 3️⃣ PDF Question Intent (MAIN INTENT)
+# -------------------------
+- intent: ask_pdf_question
+  examples: |
+    - What is this PDF about?
+    - What is the document about?
+    - Give me an overview of the PDF
+    - Explain the report
+    - What does this document discuss?
+    - Summarize the PDF
+    - Give a summary of the document
+    - What is the main topic of this report?
+    - What is this file about?
+    - What is renewable energy?
+    - Define total primary energy supply
+    - Explain solar energy
+    - Describe wind power
+    - What does TPES mean?
+    - What is meant by carbon neutrality?
+    - What are the key points?
+    - What are the benefits mentioned?
+    - What are the challenges discussed?
+    - What does the report say about India?
+    - What are the statistics provided?
+    - What are the findings?
+    - What is discussed in chapter 2?
+    - What are the conclusions?
+    - How does this system work?
+    - Why is renewable energy important?
+    - When was this policy introduced?
+    - How is energy demand calculated?
+    - Why does the report emphasize sustainability?
+    - Compare solar and wind energy
+    - What is the difference between fossil fuels and renewables?
+    - How is X different from Y?
+    - What percentage is mentioned?
+    - What numbers are given?
+    - What data is provided?
+    - What are the statistics about emissions?
+    - Can you explain this topic?
+    - Can you elaborate on this?
+    - Tell me more about this
+    - Give more details about this section
+    - What is the main topic of this document?
+    - Who is the author of this document?
+    - When was this document published?
+    - List the key objectives mentioned in the paper
+    - What are the section headings in this document?
+    - Explain the methodology used in this document
+    - Compare the proposed approach with the existing approach
+    - What is the exact accuracy percentage mentioned?
+    - What is the formula provided in the paper?
+    - Extract all items listed in Table 1
+    - Where is the term "Neural Network" first mentioned?
+    - How many times does the word "model" appear?
+    - What does the document say about limitations?
+    - What is the author phone number?
+    - What future research will be done in 2035?
+    - What is the core purpose behind conducting this research?
+
+# -------------------------
+# 4️⃣ Fallback / Out-of-Scope
+# -------------------------
+- intent: out_of_scope
+  examples: |
+    - Who is the president of USA?
+    - Tell me a joke
+    - What's the weather today?
+    - Who won the match?
+    - Open YouTube
+    - Play music

@@ -1,0 +1,28 @@
+version: "3.1"
+
+rules:
+
+- rule: AI handles emotional distress
+  steps:
+    - intent: express_emotional_distress
+    - action: action_ai_psychologist
+
+- rule: AI handles positive state
+  steps:
+    - intent: express_positive_state
+    - action: action_ai_psychologist
+
+- rule: crisis safety
+  steps:
+    - intent: crisis
+    - action: action_ai_psychologist
+
+- rule: AI handles reflection
+  steps:
+    - intent: reflection
+    - action: action_ai_psychologist
+
+- rule: goodbye
+  steps:
+    - intent: goodbye
+    - action: action_ai_psychologist

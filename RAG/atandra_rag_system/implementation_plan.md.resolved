@@ -1,0 +1,66 @@
+# Implementation Plan - CRM Predictive Analytics Engine
+
+Expand the existing prediction module to support 11 specialized business KPIs and risk detection features.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The prediction engine currently uses a **Deterministic Bridge** for SQL generation to prevent hallucinations. I will be adding new domains (`shipping`) and columns (`collected`, `balance`) to the `DOMAIN_CONFIG`. Please verify if these column names match your production schema exactly.
+
+> [!NOTE]
+> We will implement a **Tiered Fallback Logic** in the processing layer:
+> 1. > 20 records: ML Model (Holt-Winters / Regression)
+> 2. 5-20 records: Weighted Average / Heuristic
+> 3. < 5 records: Sparse Data Warning (Informative Error)
+
+## Proposed Changes
+
+### [Component] Prediction Schemas
+#### [MODIFY] [prediction/schemas/prediction.py](file:///c:/Users/bhuva/OneDrive/Desktop/Atandra_Internship/RAG/atandra_rag_system/prediction/schemas/prediction.py)
+- Add `PredictionTask` Enum to include `risk_analysis` and `anomaly_detection`.
+- Enhance `PredictionParams` to allow multiple target columns for complex risk scoring.
+
+---
+
+### [Component] NL Parsing Layer
+#### [MODIFY] [prediction/llm/parser.py](file:///c:/Users/bhuva/OneDrive/Desktop/Atandra_Internship/RAG/atandra_rag_system/prediction/llm/parser.py)
+- Update `PREDICTION_SYSTEM_PROMPT` with new domain knowledge:
+  - **Shipping**: Orders -> `oan_item_clearances`.
+  - **Risk**: Balance vs Invoice Value.
+  - **Cash Flow**: `oan_payments.collected`.
+- Expand the **Deterministic Fallback (Regex)** to recognize "risk", "delay", "cash", and "stock" keywords.
+
+---
+
+### [Component] SQL Data Layer
+#### [MODIFY] [prediction/db/prediction_queries.py](file:///c:/Users/bhuva/OneDrive/Desktop/Atandra_Internship/RAG/atandra_rag_system/prediction/db/prediction_queries.py)
+- Update `DOMAIN_CONFIG`:
+  - Add `shipping` domain mapping to `masterdb.oan_item_clearances`.
+  - Update `billing` config to support `collected` and `balance` targets.
+- Implement specialized `delay_days` and `risk_score` calculation logic within the query builder if needed, or handle in Python.
+
+---
+
+### [Component] ML Processing Layer
+#### [MODIFY] [prediction/processing/models.py](file:///c:/Users/bhuva/OneDrive/Desktop/Atandra_Internship/RAG/atandra_rag_system/prediction/processing/models.py)
+- **Feature: Sales/Revenue**: Ensure `oan_bill_amount` is used for trend forecasting.
+- **Feature: Risk Prediction**: Implement a simplified "Risk Scoring" algorithm based on payment delays and balance ratios.
+- **Feature: Dispatch Delay**: Implement regression on `order_age` via `oan_date` vs `despatched_dt`.
+- **Feature: Under-billing**: Add an anomaly detection case where `actual_delv_date IS NOT NULL` but `billed < order_value`.
+
+---
+
+### [Component] Smart Insights Engine
+#### [NEW] [prediction/services/insight_engine.py](file:///c:/Users/bhuva/OneDrive/Desktop/Atandra_Internship/RAG/atandra_rag_system/prediction/services/insight_engine.py)
+- Create a service that automatically triggers "Proactive Predictions" (e.g. Monthly Revenue Forecast, High Risk Order Count).
+- Return a list of `SmartInsight` objects for the UI dashboard.
+
+## Verification Plan
+
+### Automated Tests
+- `python tests/test_prediction_engine.py`: A new test suite targeting the 11 scenarios with mock data.
+- Verify NL mapping for "Cash flow next month" and "Which orders are risky?".
+
+### Manual Verification
+- Test via the API: `/predict` with various natural language queries.
+- Verify the `chart_config` returned for each task (Line chart for sales, Gauge for risk).

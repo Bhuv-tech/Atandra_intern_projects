@@ -1,0 +1,26 @@
+{
+  "supported_domains": {
+    "leads": {
+      "table": "masterdb.lead_entries",
+      "target_columns": ["status_id", "created_at"],
+      "hierarchy": "branch_id -> region_id"
+    },
+    "billing": {
+      "table": "masterdb.oans",
+      "target_columns": ["billed_value", "created_at"],
+      "hierarchy": "branch_id -> region_id"
+    },
+    "orders": {
+      "table": "masterdb.oans",
+      "target_columns": ["total_value", "created_at"],
+      "hierarchy": "branch_id -> region_id"
+    }
+  },
+  "sample_queries": [
+    "Predict next 30 days sales for Chennai branch",
+    "Forecast billed amount for next month",
+    "Predict lead conversion likelihood",
+    "Estimate expected order value",
+    "Predict branch-wise revenue trend"
+  ]
+}

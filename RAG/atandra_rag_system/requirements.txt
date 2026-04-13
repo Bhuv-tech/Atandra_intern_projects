@@ -1,0 +1,11 @@
+fastapi
+google-genai
+chromadb
+sentence-transformers
+pandas
+requests
+streamlit
+uvicorn[standard]
+psycopg[binary]
+psycopg2-binary
+plotly

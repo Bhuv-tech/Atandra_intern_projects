@@ -1,0 +1,36 @@
+version: "3.1"
+
+stories:
+
+- story: greet and then ask
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: ask_pdf_question
+    - action: action_hybrid_pdf_qa
+
+- story: ask directly
+  steps:
+    - intent: ask_pdf_question
+    - action: action_hybrid_pdf_qa
+
+- story: excel aggregate flow
+  steps:
+    - intent: calculate_sum
+    - action: action_hybrid_pdf_qa
+    - intent: calculate_average
+    - action: action_hybrid_pdf_qa
+
+- story: excel filtering flow
+  steps:
+    - intent: filter_query
+    - action: action_hybrid_pdf_qa
+    - intent: calculate_count
+    - action: action_hybrid_pdf_qa
+
+- story: excel grouping flow
+  steps:
+    - intent: group_by_query
+    - action: action_hybrid_pdf_qa
+    - intent: calculate_percentage
+    - action: action_hybrid_pdf_qa

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Insights | Atandra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card animate-fade-in">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                <div>
+                    <h1 class="title-gradient" style="margin-bottom: 0.5rem; font-size: 2rem;">Forecast Insights</h1>
+                    <p style="color: var(--text-muted);">Predictive analysis for the upcoming fiscal year.</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="/" class="btn-primary" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);">Adjust Parameters</a>
+                    <a href="/download" class="btn-primary" style="background: var(--success); border: none;">Download Data</a>
+                </div>
+            </header>
+
+            <!-- Chart Section -->
+            <div style="background: rgba(255,255,255,0.02); border-radius: 20px; padding: 20px; border: 1px solid var(--glass-border); margin-bottom: 3rem;">
+                {{ graph_html | safe }}
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Predicted Sales</div>
+                    <div class="stat-value" style="color: var(--accent-primary);">{{ total_amount | round(2) }} <span style="font-size: 1rem; font-weight: 500;">Lakhs</span></div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Market Trend</div>
+                    <div class="stat-value {{ 'trend-positive' if 'profitable' in trend else 'trend-negative' }}">
+                        {{ trend }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Summary -->
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+                <h3 style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem;">Configuration Summary</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">BRANCHES</div>
+                        <div style="font-size: 0.9rem; font-weight: 500;">{{ branch }}</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">BUSINESS LINES</div>
+                        <div style="font-size: 0.9rem; font-weight: 500;">{{ bl }}</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">CATEGORIES</div>
+                        <div style="font-size: 0.9rem; font-weight: 500;">{{ category }}</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px;">SEGMENTS</div>
+                        <div style="font-size: 0.9rem; font-weight: 500;">{{ segment }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "tpes_growth",
+    "type": "qa",
+    "question": "What is the TPES growth in FY 2023-24?",
+    "must_include": ["7.8%", "KToE"],
+    "must_include_any": ["903,158", "9,03,158"]
+  },
+  {
+    "id": "renewable_potential",
+    "type": "qa",
+    "question": "What is India's renewable energy potential as of March 31, 2024?",
+    "must_include": ["2,109,655", "MW"]
+  },
+  {
+    "id": "installed_capacity_growth",
+    "type": "qa",
+    "question": "How did renewable installed capacity grow between 2015 and 2024?",
+    "must_include": ["81,593", "198,213", "CAGR"]
+  },
+  {
+    "id": "summary_contains_core_facts",
+    "type": "summary",
+    "must_include": ["Energy Statistics India 2025", "renewable", "TPES"]
+  },
+  {
+    "id": "key_points_include_losses",
+    "type": "key_points",
+    "must_include": ["transmission", "distribution", "loss"]
+  }
+]

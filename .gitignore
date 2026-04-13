@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*secrets*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node / frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs / local outputs
+*.log
+logs/
+uploaded_pdfs/
+**/uploaded_pdfs/
+
+# Rasa artifacts
+models/
+**/models/
+.rasa/
+**/.rasa/
+results/
+**/results/
+
+# Vector DB / caches
+chroma_db/
+**/chroma_db/
+cache/
+**/cache/
+
+# Archives / binaries (keep source, not big bundles)
+*.zip
+*.tar.gz
+*.tgz
+*.bin
+
+# Project-specific generated files
+MoM/output/
+!MoM/data/
+!MoM/data/**
+MoM/data/audio/
+MoM/data/clean_audio/
+MoM/data/transcript/
+!MoM/data/mom/
+!MoM/data/mom/**
+MoM/user_logs.csv
+MoM/SARVAM_API_LOGS.txt
+
+RAG/atandra_rag_system.zip
+
+# Keep Rasa training data even if global ignores exist
+!Rasa_example/pdf_chatbot/data/
+!Rasa_example/pdf_chatbot/data/**
+!Rasa_example/psycologist_ai/data/
+!Rasa_example/psycologist_ai/data/**

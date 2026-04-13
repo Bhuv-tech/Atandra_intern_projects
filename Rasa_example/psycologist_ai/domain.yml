@@ -1,0 +1,38 @@
+version: "3.1"
+
+intents:
+  - greet
+  - express_emotional_distress
+  - express_positive_state
+  - crisis
+  - reflection
+  - goodbye
+  - affirm
+  - deny
+
+actions:
+  - action_ai_psychologist
+
+responses:
+  utter_greet:
+    - text: "Hello. I'm here to listen. How are you feeling right now?"
+
+  utter_crisis_safe:
+    - text: >
+        I'm really sorry you're feeling this way.
+        You're not alone. Please reach out to someone you trust
+        or a local helpline immediately.
+
+  utter_goodbye:
+    - text: "Take care of yourself. I'm here whenever you want to talk."
+
+  # Placeholder for reflection responses
+  utter_reflection:
+    - text: >
+        When people commit acts that are cruel or incomprehensible, 
+        it naturally provokes a search for reasons or explanations. 
+        Sometimes, power or indifference allows harm to continue unnoticed.
+
+session_config:
+  session_expiration_time: 1800
+  carry_over_slots_to_new_session: true

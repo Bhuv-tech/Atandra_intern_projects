@@ -1,0 +1,37 @@
+version: "3.1"
+
+rules:
+- rule: test greet
+  steps:
+    - user: |
+        hi
+      intent: greet
+    - action: utter_greet
+
+- rule: test goodbye
+  steps:
+    - user: |
+        goodbye
+      intent: goodbye
+    - action: utter_goodbye
+
+- rule: test ask pdf question
+  steps:
+    - user: |
+        summarize the pdf
+      intent: ask_pdf_question
+    - action: action_hybrid_pdf_qa
+
+- rule: test calculate sum
+  steps:
+    - user: |
+        total revenue
+      intent: calculate_sum
+    - action: action_hybrid_pdf_qa
+
+- rule: test filter query
+  steps:
+    - user: |
+        show records where city = chennai
+      intent: filter_query
+    - action: action_hybrid_pdf_qa

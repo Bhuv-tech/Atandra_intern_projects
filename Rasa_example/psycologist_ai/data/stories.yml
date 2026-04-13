@@ -1,0 +1,33 @@
+version: "3.1"
+
+stories:
+
+- story: greeting
+  steps:
+    - intent: greet
+    - action: action_ai_psychologist
+
+- story: emotional distress handled by AI
+  steps:
+    - intent: express_emotional_distress
+    - action: action_ai_psychologist
+
+- story: positive state handled by AI
+  steps:
+    - intent: express_positive_state
+    - action: action_ai_psychologist
+
+- story: user says goodbye
+  steps:
+    - intent: goodbye
+    - action: action_ai_psychologist
+
+- story: reflection handled by AI
+  steps:
+    - intent: reflection
+    - action: action_ai_psychologist
+
+- story: crisis handled by AI
+  steps:
+    - intent: crisis
+    - action: action_ai_psychologist

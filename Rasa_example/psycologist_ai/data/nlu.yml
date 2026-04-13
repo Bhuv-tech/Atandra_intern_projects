@@ -1,0 +1,65 @@
+version: "3.1"
+
+nlu:
+
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+    - good evening
+
+- intent: express_emotional_distress
+  examples: |
+    - I feel sad
+    - I feel low
+    - I feel anxious
+    - I am stressed
+    - I feel lonely
+    - my life feels heavy
+    - I don’t feel okay
+    - I feel mentally exhausted
+    - everything feels overwhelming
+    - I am struggling lately
+    
+
+- intent: express_positive_state
+  examples: |
+    - I feel better now
+    - I am happy today
+    - I feel calm
+    - I feel relaxed
+    - things are going well
+    - I feel hopeful
+    - today feels lighter
+
+- intent: crisis
+  examples: |
+    - I want to die
+    - I am thinking about killing myself
+    - I want to hurt myself
+    - I don’t think I can go on and want to end my life
+    - I feel like I might harm myself
+    - I am in a crisis and need help
+
+
+- intent: reflection
+  examples: |
+    - they eat babies, are they cannibals?
+    - why do rich people get away with harming others?
+    - people torture animals for fun, why does this happen?
+    - I can’t understand how anyone could do something so cruel
+    - why do people hurt others for no reason?
+
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - take care
+    - talk to you later
+    - I have to go now
+    - I need to end this conversation
+    - I will see you later
